@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro — Sistema de Biblioteca Escolar</title>
+    <link rel="stylesheet" href="biblioteca.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-book-open"></i> Sistema de Biblioteca Escolar</h1>
+            <button id="logoutBtn" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Início</a>
+            <a href="livros.html" class="nav-link"><i class="fas fa-book"></i> Livros</a>
+            <a href="emprestimo.html" class="nav-link"><i class="fas fa-book-open"></i> Empréstimos</a>
+            <a href="dados.html" class="nav-link active"><i class="fas fa-user-plus"></i> Cadastro</a>
+            <a href="historico.html" class="nav-link"><i class="fas fa-history"></i> Histórico</a>
+            <a href="consequencias.html" class="nav-link" data-testid="nav-consequencias">
+                <i class="fas fa-exclamation-triangle"></i> Consequências
+            </a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="form-section">
+            <div class="form-container">
+                <div class="form-header">
+                    <i class="fas fa-user-graduate"></i>
+                    <h2>Cadastro de Aluno</h2>
+                    <p>Preencha os dados do aluno para realizar o cadastro no sistema</p>
+                </div>
+
+                <div id="formMessage" class="form-message"></div>
+
+                <form id="cadastroForm" class="data-form">
+                    <div class="form-group">
+                        <label for="nomeCompleto">
+                            <i class="fas fa-user"></i> Nome Completo *
+                        </label>
+                        <input type="text" id="nomeCompleto" required placeholder="Digite o nome completo do aluno">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="matricula">
+                                <i class="fas fa-id-card"></i> Matrícula *
+                            </label>
+                            <input type="text" id="matricula" required placeholder="Ex: 2025001">
+                        </div>
+                        <div class="form-group">
+                            <label for="turma">
+                                <i class="fas fa-chalkboard"></i> Turma *
+                            </label>
+                            <input type="text" id="turma" required placeholder="Ex: 3º A">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> E-mail *
+                        </label>
+                        <input type="email" id="email" required placeholder="Digite o e-mail do aluno" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senha">
+                            <i class="fas fa-lock"></i> Senha * <small style="color:var(--text-muted);font-weight:400">(mínimo 6 caracteres)</small>
+                        </label>
+                        <input type="password" id="senha" required minlength="6" placeholder="Digite uma senha" autocomplete="new-password">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="document.getElementById('cadastroForm').reset()">
+                            <i class="fas fa-eraser"></i> Limpar
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="window.location.href='historico.html'">
+                            <i class="fas fa-history"></i> Ver Histórico
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Cadastrar Aluno
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Sistema de Biblioteca Escolar. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="biblioteca.js"></script>
+</body>
+</html>

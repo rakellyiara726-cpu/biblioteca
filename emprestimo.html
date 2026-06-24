@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empréstimos — Sistema de Biblioteca Escolar</title>
+    <link rel="stylesheet" href="biblioteca.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-book"></i> Sistema de Biblioteca Escolar</h1>
+            <button id="logoutBtn" data-testid="logout-button" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-link" data-testid="nav-home"><i class="fas fa-home"></i> Início</a>
+            <a href="livros.html" class="nav-link"><i class="fas fa-book"></i> Livros</a>
+            <a href="emprestimo.html" class="nav-link active" data-testid="nav-emprestimo">
+                <i class="fas fa-book-open"></i> Empréstimos
+            </a>
+            <a href="dados.html" class="nav-link" data-testid="nav-dados"><i class="fas fa-user-plus"></i> Cadastro</a>
+            <a href="historico.html" class="nav-link"><i class="fas fa-history"></i> Histórico</a>
+            <a href="consequencias.html" class="nav-link" data-testid="nav-consequencias">
+                <i class="fas fa-exclamation-triangle"></i> Consequências
+            </a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Formulário de Empréstimo -->
+        <section class="form-section">
+            <div class="form-container">
+                <div class="form-header">
+                    <i class="fas fa-book-open"></i>
+                    <h2>Registrar Empréstimo</h2>
+                    <p>Preencha as informações do empréstimo de livro</p>
+                </div>
+
+                <form id="emprestimoForm" data-testid="emprestimo-form" class="data-form">
+                    <div class="form-group">
+                        <label for="nomeLivro">
+                            <i class="fas fa-book"></i> Nome do Livro *
+                        </label>
+                        <input
+                            type="text"
+                            id="nomeLivro"
+                            data-testid="nome-livro-input"
+                            placeholder="Digite o título do livro"
+                            list="sugestaoLivros"
+                            required
+                        >
+                        <datalist id="sugestaoLivros"></datalist>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="matriculaAluno">
+                                <i class="fas fa-id-badge"></i> Matrícula
+                            </label>
+                            <input
+                                type="text"
+                                id="matriculaAluno"
+                                data-testid="nome-matricula-Aluno-input"
+                                placeholder="Ex: 2024001"
+                                maxlength="13"
+                                list="sugestaoMatriculas"
+                            >
+                            <datalist id="sugestaoMatriculas"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="nomeAluno">
+                                <i class="fas fa-user"></i> Nome do Aluno *
+                            </label>
+                            <input
+                                type="text"
+                                id="nomeAluno"
+                                data-testid="nome-aluno-input"
+                                placeholder="Digite o nome do aluno"
+                                list="sugestaoAlunos"
+                                required
+                            >
+                            <datalist id="sugestaoAlunos"></datalist>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dataEmprestimo">
+                                <i class="fas fa-calendar-check"></i> Data de Empréstimo *
+                            </label>
+                            <input
+                                type="date"
+                                id="dataEmprestimo"
+                                data-testid="data-emprestimo-input"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="dataDevolucao">
+                                <i class="fas fa-calendar-times"></i> Data de Devolução
+                            </label>
+                            <input
+                                type="date"
+                                id="dataDevolucao"
+                                data-testid="data-devolucao-input"
+                                readonly
+                            >
+                        </div>
+                    </div>
+
+                    <div class="info-box" data-testid="info-prazo">
+                        <i class="fas fa-info-circle"></i>
+                        <p>A data de devolução é calculada automaticamente em <strong>30 dias</strong> após o empréstimo. Limite: <strong>3 livros simultâneos</strong> por aluno.</p>
+                    </div>
+
+                    <div id="emprestimoMessage" data-testid="emprestimo-message" class="form-message"></div>
+
+                    <div class="form-actions">
+                        <button type="reset" data-testid="limpar-emprestimo-button" class="btn-secondary">
+                            <i class="fas fa-eraser"></i> Limpar
+                        </button>
+                        <button type="submit" data-testid="registrar-emprestimo-button" class="btn-primary">
+                            <i class="fas fa-check"></i> Registrar Empréstimo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Tabela de empréstimos -->
+        <div class="table-section">
+            <div class="section-title">
+                <h2><i class="fas fa-list" style="color:var(--primary);margin-right:0.5rem"></i>Empréstimos Registrados</h2>
+                <p>Histórico completo de empréstimos</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="tabelaEmprestimos">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-user"></i> Aluno</th>
+                            <th><i class="fas fa-id-badge"></i> Matrícula</th>
+                            <th><i class="fas fa-book"></i> Livro</th>
+                            <th><i class="fas fa-calendar-plus"></i> Empréstimo</th>
+                            <th><i class="fas fa-calendar-check"></i> Devolução</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyEmprestimos">
+                        <tr id="emptyRow">
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <i class="fas fa-book-open"></i>
+                                    <p>Nenhum empréstimo registrado ainda.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Sistema de Biblioteca Escolar. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="biblioteca.js"></script>
+    <script>
+        // Popular datalists com dados do banco
+        (async function populateDataLists() {
+            // Aguardar o dbRead ser chamado pelo init
+            await new Promise(r => setTimeout(r, 400));
+            const data = getBibliotecaData();
+
+            const dlAlunos = document.getElementById('sugestaoAlunos');
+            const dlMatriculas = document.getElementById('sugestaoMatriculas');
+            if (dlAlunos && dlMatriculas) {
+                (data.alunos || []).forEach(a => {
+                    const optNome = document.createElement('option');
+                    optNome.value = a.nome;
+                    dlAlunos.appendChild(optNome);
+
+                    const optMat = document.createElement('option');
+                    optMat.value = a.matricula;
+                    dlMatriculas.appendChild(optMat);
+                });
+            }
+
+            const dlLivros = document.getElementById('sugestaoLivros');
+            if (dlLivros) {
+                (data.livros || []).filter(l => l.disponiveis > 0).forEach(l => {
+                    const opt = document.createElement('option');
+                    opt.value = l.titulo;
+                    dlLivros.appendChild(opt);
+                });
+            }
+
+            // Autocompletar matrícula ao digitar nome
+            const nomeInput = document.getElementById('nomeAluno');
+            const matInput = document.getElementById('matriculaAluno');
+            if (nomeInput && matInput) {
+                nomeInput.addEventListener('change', function () {
+                    const aluno = (data.alunos || []).find(
+                        a => a.nome.toLowerCase() === this.value.toLowerCase()
+                    );
+                    if (aluno) matInput.value = aluno.matricula;
+                });
+                matInput.addEventListener('change', function () {
+                    const aluno = (data.alunos || []).find(a => a.matricula === this.value);
+                    if (aluno) nomeInput.value = aluno.nome;
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

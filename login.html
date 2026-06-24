@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Sistema de Biblioteca Escolar</title>
+    <link rel="stylesheet" href="biblioteca.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-book-reader"></i>
+                <h1>Sistema de Biblioteca Escolar</h1>
+                <p>Acesso exclusivo para gestores</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">
+                        <i class="fas fa-envelope"></i> E-mail
+                    </label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        data-testid="login-email-input"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">
+                        <i class="fas fa-lock"></i> Senha
+                    </label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        data-testid="login-password-input"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div id="loginError" data-testid="login-error-message" class="error-message"></div>
+
+                <button type="submit" data-testid="login-submit-button" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+            </form>
+
+            <div class="login-info">
+                <p><i class="fas fa-info-circle"></i> Credenciais padrão:</p>
+                <p><strong>E-mail:</strong> admin@biblioteca.com</p>
+                <p><strong>Senha:</strong> admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="biblioteca.js"></script>
+</body>
+</html>

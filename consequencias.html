@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consequências — Sistema de Biblioteca Escolar</title>
+    <link rel="stylesheet" href="biblioteca.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-book"></i> Sistema de Biblioteca Escolar</h1>
+            <button id="logoutBtn" data-testid="logout-button" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Início</a>
+            <a href="livros.html" class="nav-link"><i class="fas fa-book"></i> Livros</a>
+            <a href="emprestimo.html" class="nav-link"><i class="fas fa-book-open"></i> Empréstimos</a>
+            <a href="dados.html" class="nav-link"><i class="fas fa-user-plus"></i> Cadastro</a>
+            <a href="historico.html" class="nav-link"><i class="fas fa-history"></i> Histórico</a>
+            <a href="consequencias.html" class="nav-link active" data-testid="nav-consequencias">
+                <i class="fas fa-exclamation-triangle"></i> Consequências
+            </a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="rules-section">
+            <div class="rules-container">
+                <div class="rules-header">
+                    <i class="fas fa-gavel"></i>
+                    <h2>Regras e Consequências da Biblioteca</h2>
+                    <p>Informações importantes sobre o uso da biblioteca escolar</p>
+                </div>
+
+                <div class="rules-grid">
+                    <div class="rule-card" data-testid="rule-prazo">
+                        <div class="rule-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <h3>Prazo de Devolução</h3>
+                        <p>O prazo padrão para devolução de livros é de <strong>30 dias</strong> a partir da data de empréstimo.</p>
+                    </div>
+
+                    <div class="rule-card" data-testid="rule-limite">
+                        <div class="rule-icon"><i class="fas fa-book-open"></i></div>
+                        <h3>Limite de Livros</h3>
+                        <p>Cada aluno pode emprestar no máximo <strong>3 livros simultaneamente</strong>.</p>
+                    </div>
+
+                    <div class="rule-card" data-testid="rule-multa">
+                        <div class="rule-icon"><i class="fas fa-minus-circle"></i></div>
+                        <h3>Multa por Atraso</h3>
+                        <p>Por cada dia de atraso na devolução do livro, haverá <strong>perda de ponto</strong> na disciplina.</p>
+                    </div>
+
+                    <div class="rule-card" data-testid="rule-renovacao">
+                        <div class="rule-icon"><i class="fas fa-redo"></i></div>
+                        <h3>Renovação</h3>
+                        <p>É permitida <strong>uma renovação</strong> de 15 dias, desde que não haja reserva do livro por outro aluno.</p>
+                    </div>
+
+                    <div class="rule-card" data-testid="rule-perda">
+                        <div class="rule-icon"><i class="fas fa-exclamation-circle"></i></div>
+                        <h3>Perda ou Dano</h3>
+                        <p>Em caso de perda ou dano irreparável, o aluno deverá <strong>repor o livro</strong> ou pagar o valor atual de mercado.</p>
+                    </div>
+
+                    <div class="rule-card" data-testid="rule-suspensao">
+                        <div class="rule-icon"><i class="fas fa-ban"></i></div>
+                        <h3>Suspensão</h3>
+                        <p>Após <strong>30 dias de atraso</strong>, o aluno terá seus empréstimos suspensos até a regularização.</p>
+                    </div>
+
+                    <div class="rule-card" data-testid="rule-cuidados">
+                        <div class="rule-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h3>Cuidados com o Livro</h3>
+                        <p>Mantenha os livros limpos e secos. <strong>Não rabisque, dobre páginas ou danifique</strong> o material.</p>
+                    </div>
+
+                    <div class="rule-card" data-testid="rule-respeito">
+                        <div class="rule-icon"><i class="fas fa-users"></i></div>
+                        <h3>Comportamento</h3>
+                        <p>Mantenha <strong>silêncio e respeito</strong> no ambiente da biblioteca. É um espaço de estudo e leitura.</p>
+                    </div>
+                </div>
+
+                <div class="important-notice" data-testid="notice-importante">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <h3>Importante</h3>
+                        <p>O descumprimento das regras pode resultar em penalidades administrativas e suspensão do direito de uso da biblioteca. Seja responsável e cuide bem dos nossos livros!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Sistema de Biblioteca Escolar. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="biblioteca.js"></script>
+</body>
+</html>

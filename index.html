@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início — Sistema de Biblioteca Escolar</title>
+    <link rel="stylesheet" href="biblioteca.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-book-open"></i> Sistema de Biblioteca Escolar</h1>
+            <button id="logoutBtn" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Início</a>
+            <a href="livros.html" class="nav-link"><i class="fas fa-book"></i> Livros</a>
+            <a href="emprestimo.html" class="nav-link"><i class="fas fa-book-open"></i> Empréstimos</a>
+            <a href="dados.html" class="nav-link"><i class="fas fa-user-plus"></i> Cadastro</a>
+            <a href="historico.html" class="nav-link"><i class="fas fa-history"></i> Histórico</a>
+            <a href="consequencias.html" class="nav-link" data-testid="nav-consequencias">
+                <i class="fas fa-exclamation-triangle"></i> Consequências
+            </a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="banner">
+            <div class="banner-content">
+                <h2><i class="fas fa-book" style="margin-right:0.5rem;opacity:0.9"></i>Bem-vindo ao Sistema de Biblioteca</h2>
+                <p>Gerencie empréstimos, cadastros e acompanhe as estatísticas em tempo real</p>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-book"></i></div>
+                    <div class="stat-content">
+                        <h3>Livros Disponíveis</h3>
+                        <div class="stat-number" id="livrosDisponiveis">—</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-content">
+                        <h3>Alunos Cadastrados</h3>
+                        <div class="stat-number" id="alunosCadastrados">—</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="stat-content">
+                        <h3>Empréstimos Realizados</h3>
+                        <div class="stat-number" id="emprestimosRealizados">—</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-content">
+                        <h3>Prazo de Devolução</h3>
+                        <div class="stat-number">30 <span>dias</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="rules-section">
+            <div class="rules-container">
+                <div class="rules-header">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h2>Regras da Biblioteca</h2>
+                    <p>Siga estas diretrizes para um melhor aproveitamento</p>
+                </div>
+
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon"><i class="fas fa-calendar-check"></i></div>
+                        <h3>Prazo de Devolução</h3>
+                        <p>Os livros devem ser devolvidos em até <strong>30 dias</strong> após o empréstimo.</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon"><i class="fas fa-id-card"></i></div>
+                        <h3>Cadastro Obrigatório</h3>
+                        <p>Apenas alunos <strong>cadastrados</strong> podem realizar empréstimos de livros.</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon"><i class="fas fa-book-reader"></i></div>
+                        <h3>Cuidado com os Livros</h3>
+                        <p>Mantenha os livros em bom estado e devolva-os <strong>sem danos</strong>.</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <h3>Multas e Atrasos</h3>
+                        <p>Devoluções atrasadas podem gerar <strong>perda de pontos</strong> e suspensão temporária.</p>
+                    </div>
+                </div>
+
+                <div class="important-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <h3>Importante</h3>
+                        <p>Em caso de perda ou dano ao livro, o aluno deverá ressarcir o valor do exemplar ou fornecer um novo livro da mesma edição.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Sistema de Biblioteca Escolar. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script const firebaseConfig = 
+  apiKey: "AIzaSyAozUI9dLQ3zwUPTfJmdVyM_aOFod9Mkw8",
+  authDomain: "biceti-95afc.firebaseapp.com",
+  projectId: "biceti-95afc",
+  storageBucket: "biceti-95afc.firebasestorage.app",
+  messagingSenderId: "471424236167",
+  appId: "1:471424236167:web:6cdfbda20ccc3b0495d622"
+  
+src="biblioteca.js"></script>
+</body>
+</html>
